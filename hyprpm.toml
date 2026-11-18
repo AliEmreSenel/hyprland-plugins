@@ -1,0 +1,10 @@
+[repository]
+name = "hyprexpo"
+authors = ["Ali Emre Senel"]
+
+[hyprexpo]
+description = "Workspace overview and two-dimensional workspace swipe"
+authors = ["Vaxry", "Ali Emre Senel"]
+build = ["make -C hyprexpo all"]
+output = "hyprexpo/hyprexpo.so"
+since_hyprland = 7993 # Hyprland 0.57.1

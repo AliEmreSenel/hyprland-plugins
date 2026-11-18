@@ -4,22 +4,46 @@ HyprExpo provides a workspace overview and a two-dimensional workspace swipe (Sw
 
 ![HyprExpo](https://github.com/user-attachments/assets/e89df9d2-9800-4268-9929-239ad9bc3a54)
 
-## Build
+## Install with HyprPM
 
-Build against the headers and dependencies of the **running Hyprland version**. This code targets Hyprland 0.57.1; plugin initialization checks the Hyprland commit to prevent incompatible hooks.
+HyprExpo targets Hyprland 0.57.1 and 0.57.2. Remove any `hl.plugin.load(...)` entry for HyprExpo when switching to HyprPM.
+
+```sh
+hyprpm update
+hyprpm add https://github.com/AliEmreSenel/hyprland-plugins
+hyprpm enable hyprexpo
+```
+
+Add this to your Hyprland Lua configuration to load enabled plugins at startup.
+
+```lua
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprpm reload")
+end)
+```
+
+Run `hyprpm update` to rebuild after updating Hyprland or HyprExpo.
+
+## Manual build
+
+Build against the headers and dependencies of the **running Hyprland version**. Plugin initialization checks the Hyprland commit to prevent incompatible hooks.
 
 ```sh
 make -C hyprexpo
 make -C hyprexpo test
 ```
 
-## Configuration
-
-The plugin exposes Lua functions under `hl.plugin.hyprexpo`. Register its absolute path with `hl.plugin.load` in your Hyprland Lua configuration. Hyprland loads registered plugins after parsing and then reloads the configuration to apply their settings. Guard plugin configuration so the file also works before the plugin is loaded and after it is unloaded.
+Register the built plugin by absolute path in your Hyprland Lua configuration.
 
 ```lua
 hl.plugin.load("/absolute/path/to/hyprexpo.so")
+```
 
+## Configuration
+
+The plugin exposes Lua functions under `hl.plugin.hyprexpo`. Guard plugin configuration so the file also works before the plugin is loaded and after it is unloaded.
+
+```lua
 if hl.plugin.hyprexpo then
     hl.config({
         plugin = {
